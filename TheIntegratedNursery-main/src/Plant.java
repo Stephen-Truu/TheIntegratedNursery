@@ -118,6 +118,8 @@ public class Plant {
         }
     }
 
+    
+    //All Below; Author is Stephen T. :) 
     @Override
     public String toString(){
         if (genusSpecies == null || genusSpecies.isBlank()) {
@@ -131,12 +133,10 @@ public class Plant {
     }
 
     public boolean growInZone(int zoneNumber){
-        if(zones.containsKey(zoneNumber)){
-            return true;
-        }
-    return false;
+        return zones.containsKey(zoneNumber);
     }
 
+    //validation methods for the genus species and common name variables
     public static boolean validateGenusSpecies(String name){
         if(name == null){
             System.out.println("Genus and Species cannot be null");
@@ -162,6 +162,7 @@ public class Plant {
         return true;
     }    
 
+    //validation method for the common name variable
     public static boolean validateCommonName(String name){
         if(name == null || name.equals("")){
         System.out.println("Common name cannot be null");
@@ -178,21 +179,21 @@ public class Plant {
         return true;
 }
 
-    public static HashMap<String, Predicate<Plant>> evaluators;
+    // A static map of evaluators for the Plant class.
+    public static final HashMap<String, Predicate<Plant>> evaluators = createEvaluators();
 
-        static {
-            evaluators = new HashMap<>();
+    private static HashMap<String, Predicate<Plant>> createEvaluators() {
+        HashMap<String, Predicate<Plant>> map = new HashMap<>();
+        map.put("most_experienced", plant -> {
+            return plant.getDateIntroduced().isBefore(LocalDate.now().minusYears(20));
+        });
 
-            evaluators.put("most_experienced", plant -> {
-        return plant.getDateIntroduced().isBefore(LocalDate.now().minusYears(20));
-            });
+        map.put("least_experienced", plant -> {
+            return plant.getDateIntroduced().isAfter(LocalDate.now().minusYears(5));
+        });
 
-            evaluators.put("least_experienced", plant -> {
-        return plant.getDateIntroduced().isAfter(LocalDate.now().minusYears(5));
-            });
-        }
-
-
+        return map;
+    }
 
 }
 
